@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>KEYBOARD PART</h1>
+    <button><a th:href="@{/keyboard_part/add}">Them Moi</a></button>
+    <table border="1">
+        <tr>
+            <th>STT</th>
+            <th>Name</th>
+            <th>Manufacturer</th>
+            <th>Price</th>
+            <th>Release Date</th>
+            <th>Image</th>
+            <th>Component</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="key,loop : ${keyboardParts}" th:object="${keyboardParts}">
+            <td th:text="${loop.count}"></td>
+            <td th:text="${key.partName}"></td>
+            <td th:text="${key.manufacturer}"></td>
+            <td th:text="${key.price}"></td>
+            <td th:text="${key.releaseDate}"></td>
+            <td>
+                <img th:src="${key.partImage}" width="100" height="100">
+            </td>
+            <td th:text="${key.components.name}"></td>
+            <td>
+                <button><a href="#">Sua</a></button>
+                <button><a href="#">Xoa</a></button>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

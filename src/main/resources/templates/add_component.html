@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1>ADD Component</h1>
+    <form th:action="@{/component_category/add}" th:object="${componentDTO}" method="post" >
+        <label for="name">Nhap ten:</label>
+        <input type="text" name="name" id="name" th:value="*{name}"><br>
+        <p th:errors="*{name}" style="color: red"></p>
+
+        <label for="description">Mieu ta: </label>
+        <input type="text" name="description" id="description" th:value="*{description}"><br>
+        <p th:errors="*{description}" style="color: red"></p>
+
+        <button type="submit">Them moi</button>
+    </form>
+    <button>
+        <a th:href="@{/component_category}">Quay lai</a>
+    </button>
+</body>
+</html>
